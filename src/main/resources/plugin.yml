@@ -1,0 +1,28 @@
+name: PaymosPayments
+version: '1.0.0'
+main: io.paymos.papermc.PaymosPlugin
+api-version: '1.21'
+website: https://paymos.io/docs/overview
+authors:
+  - Paymos Labs
+description: Official PaperMC plugin for Paymos custodial crypto payments supporting 4 stablecoins (USDT, USDC, USD1, DAI) and gold-backed XAUT across 13 mainnet deposit networks.
+
+commands:
+  paymos:
+    description: Manage Paymos crypto invoices, server clock sync, balances, and configuration.
+    usage: /paymos <time|invoice|status|balances|reload>
+    permission: paymos.use
+
+permissions:
+  paymos.use:
+    description: Allows using base /paymos commands (help, time, status).
+    default: op
+  paymos.invoice:
+    description: Allows creating Paymos payment invoices via /paymos invoice.
+    default: op
+  paymos.balance:
+    description: Allows checking Paymos merchant balances via /paymos balances (requires Payout rk_ credentials).
+    default: op
+  paymos.admin:
+    description: Allows reloading Paymos configuration via /paymos reload.
+    default: op

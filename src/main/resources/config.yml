@@ -1,0 +1,38 @@
+# PaymosPayments configuration for PaperMC 1.21+
+# Documentation: https://paymos.io/docs/overview
+#
+# SECURITY RECOMMENDATION:
+# Prefer environment variables over storing API secrets on disk in config.yml.
+# Any non-empty environment variable automatically overrides the matching YAML setting:
+#   PAYMOS_BASE_URL                 -> base-url
+#   PAYMOS_TIMEOUT_SECONDS          -> timeout-seconds
+#   PAYMOS_PROJECT_ID               -> project-id
+#   PAYMOS_API_KEY                  -> api-key
+#   PAYMOS_API_SECRET               -> api-secret
+#   PAYMOS_PAYOUT_API_KEY           -> payout-api-key
+#   PAYMOS_PAYOUT_API_SECRET        -> payout-api-secret
+#   PAYMOS_WEBHOOK_SECRET           -> webhook-secret
+#   PAYMOS_PREVIOUS_WEBHOOK_SECRET  -> previous-webhook-secret
+#
+# Both Production (pk_live_* / rk_live_*) and Sandbox (pk_test_* / rk_test_*)
+# use the single shared HTTPS API host https://api.paymos.io.
+# The API key prefix selects Production vs Sandbox automatically.
+
+base-url: https://api.paymos.io
+timeout-seconds: 15
+
+# Default Paymos project ID (prj_...) used by /paymos invoice.
+project-id: ""
+
+# Payment credentials (pk_live_* or pk_test_*) for /paymos time, invoice, and status.
+api-key: ""
+api-secret: ""
+
+# Payout credentials (rk_live_* or rk_test_*) for /paymos balances.
+payout-api-key: ""
+payout-api-secret: ""
+
+# Optional webhook signing secrets (whsec_...) for offline X-Webhook-Signature verification
+# via PaymosPlugin#verifyWebhook(...) with zero-downtime secret rotation support.
+webhook-secret: ""
+previous-webhook-secret: ""

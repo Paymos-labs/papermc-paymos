@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    name: Build, Test & Verify PaperMC Plugin (JDK 21)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+
+      - name: Run Maven test and package
+        run: mvn -B test package
+
+      - name: Verify zero-dependency plugin JAR contents
+        run: |
+          set -euo pipefail
+          JAR="target/paymos-papermc-1.0.0.jar"
+          test -f "$JAR"
+          ENTRIES=$(jar tf "$JAR")
+          echo "$ENTRIES" | grep -qx "plugin.yml"
+          echo "$ENTRIES" | grep -qx "config.yml"
+          echo "$ENTRIES" | grep -qx "META-INF/LICENSE"
+          echo "$ENTRIES" | grep -qx "io/paymos/papermc/PaymosPlugin.class"
+          BAD_CLASSES=$(echo "$ENTRIES" | grep '\.class$' | grep -v '^io/paymos/papermc/' || true)
+          if [ -n "$BAD_CLASSES" ]; then
+            echo "Unexpected third-party classes bundled in JAR:"
+            echo "$BAD_CLASSES"
+            exit 1
+          fi
+          NESTED_JARS=$(echo "$ENTRIES" | grep '\.jar$' || true)
+          if [ -n "$NESTED_JARS" ]; then
+            echo "Unexpected nested JARs bundled in plugin JAR:"
+            echo "$NESTED_JARS"
+            exit 1
+          fi
+          echo "Verified clean zero-dependency PaperMC plugin JAR: $JAR ($(wc -c < "$JAR") bytes)"
